@@ -1,0 +1,356 @@
+/* ============================================================
+   Design tokens
+   Subject: a quiet after-hours reading room for the SWAYAM
+   Handbook. Deep pine-teal, brass stamp accents, ruled ledger
+   paper for the transcript. Signature element: the brass
+   "due-date stamp" citation badge.
+   ============================================================ */
+
+:root {
+  --bg-deep:      #0F211D;
+  --bg-panel:     #16302A;
+  --bg-panel-2:   #1B382F;
+  --rule:         #2A4A40;
+  --rule-soft:    #21392F;
+
+  --brass:        #C9A44C;
+  --brass-dim:    #8C7538;
+  --slate:        #3E6274;
+  --slate-dim:    #2C4652;
+
+  --text-primary: #EFE7D8;
+  --text-muted:   #9BAFA5;
+  --text-faint:   #6C8279;
+
+  --font-display: "Fraunces", serif;
+  --font-body:    "Source Sans 3", sans-serif;
+  --font-mono:    "IBM Plex Mono", monospace;
+
+  --radius: 3px;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg-deep);
+  background-image:
+    radial-gradient(ellipse at 20% -10%, rgba(201, 164, 76, 0.06), transparent 55%),
+    radial-gradient(ellipse at 100% 0%, rgba(62, 98, 116, 0.10), transparent 45%);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; }
+}
+
+.room {
+  max-width: 760px;
+  margin: 0 auto;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ---------------- Header plate ---------------- */
+
+.plate {
+  padding: 34px 24px 22px;
+  border-bottom: 1px solid var(--rule);
+  position: relative;
+}
+
+.plate::after {
+  content: "";
+  position: absolute;
+  left: 24px;
+  right: 24px;
+  bottom: -1px;
+  height: 1px;
+  background: linear-gradient(90deg, var(--brass-dim), transparent 65%);
+  opacity: 0.6;
+}
+
+.plate-inner {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.plate-kicker {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--brass);
+}
+
+.plate-title {
+  font-family: var(--font-display);
+  font-optical-sizing: auto;
+  font-weight: 500;
+  font-size: 30px;
+  margin: 2px 0 0;
+  color: var(--text-primary);
+  letter-spacing: 0.01em;
+}
+
+.plate-sub {
+  font-size: 13px;
+  color: var(--text-faint);
+  margin-top: 2px;
+}
+
+.plate-sub.ready::before {
+  content: "● ";
+  color: #6FA97C;
+}
+
+.plate-sub.error::before {
+  content: "● ";
+  color: #C9704C;
+}
+
+/* ---------------- Ledger (chat transcript) ---------------- */
+
+.ledger {
+  flex: 1;
+  overflow-y: auto;
+  padding: 22px 24px 8px;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent,
+    transparent 43px,
+    var(--rule-soft) 43px,
+    var(--rule-soft) 44px
+  );
+  background-attachment: local;
+}
+
+.entry {
+  margin-bottom: 22px;
+  animation: rise 320ms ease both;
+}
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.entry-label {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+  margin: 0 0 6px 2px;
+}
+
+.entry-user .entry-label { color: var(--slate); }
+.entry-assistant .entry-label { color: var(--brass); }
+
+.entry-body {
+  font-size: 15.5px;
+  line-height: 1.65;
+  color: var(--text-primary);
+}
+
+.entry-system .entry-body {
+  color: var(--text-muted);
+  font-style: italic;
+  font-size: 14.5px;
+  border-left: 2px solid var(--rule);
+  padding-left: 14px;
+}
+
+.entry-user .entry-body {
+  background: var(--slate-dim);
+  border: 1px solid var(--slate);
+  border-radius: var(--radius);
+  padding: 12px 16px;
+  display: inline-block;
+  max-width: 92%;
+}
+
+.entry-assistant .entry-body {
+  background: var(--bg-panel);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+}
+
+.entry-body p { margin: 0 0 10px; }
+.entry-body p:last-child { margin-bottom: 0; }
+.entry-body ul { margin: 6px 0 10px; padding-left: 20px; }
+.entry-body li { margin-bottom: 6px; }
+
+.entry-body .cite {
+  font-family: var(--font-mono);
+  font-size: 0.86em;
+  color: var(--brass);
+  white-space: nowrap;
+}
+
+/* Typing indicator */
+.typing {
+  display: inline-flex;
+  gap: 4px;
+  padding: 4px 2px;
+}
+.typing span {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--brass-dim);
+  animation: blink 1.1s infinite ease-in-out;
+}
+.typing span:nth-child(2) { animation-delay: 0.15s; }
+.typing span:nth-child(3) { animation-delay: 0.3s; }
+@keyframes blink {
+  0%, 80%, 100% { opacity: 0.25; transform: scale(0.85); }
+  40% { opacity: 1; transform: scale(1); }
+}
+
+/* ---------------- Citation stamps (signature element) ---------------- */
+
+.stamps {
+  margin-top: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.stamp {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--brass);
+  background: transparent;
+  border: 1.5px solid var(--brass-dim);
+  border-radius: 2px;
+  padding: 4px 9px;
+  cursor: pointer;
+  letter-spacing: 0.04em;
+  transform: rotate(var(--tilt, -1.5deg));
+  transition: background 150ms ease, transform 150ms ease, color 150ms ease;
+  animation: stamp-in 260ms cubic-bezier(.2,1.4,.4,1) both;
+}
+
+.stamp:nth-child(2n) { --tilt: 1.5deg; }
+.stamp:nth-child(3n) { --tilt: -0.5deg; }
+
+@keyframes stamp-in {
+  from { opacity: 0; transform: rotate(var(--tilt, -1.5deg)) scale(0.7); }
+  to   { opacity: 1; transform: rotate(var(--tilt, -1.5deg)) scale(1); }
+}
+
+.stamp:hover, .stamp.open {
+  background: rgba(201, 164, 76, 0.12);
+  color: #E4C878;
+  transform: rotate(0deg) scale(1.03);
+}
+
+.stamp:focus-visible {
+  outline: 2px solid var(--brass);
+  outline-offset: 2px;
+}
+
+.snippet {
+  display: none;
+  margin-top: 10px;
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: var(--text-muted);
+  background: var(--bg-deep);
+  border-left: 2px solid var(--brass-dim);
+  padding: 10px 12px;
+  border-radius: 2px;
+}
+
+.snippet.open { display: block; }
+
+/* ---------------- Input slip ---------------- */
+
+.slip {
+  display: flex;
+  gap: 10px;
+  padding: 16px 24px 24px;
+  border-top: 1px solid var(--rule);
+  background: linear-gradient(to top, var(--bg-deep) 60%, transparent);
+}
+
+.slip-input {
+  flex: 1;
+  background: var(--bg-panel);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  font-size: 15px;
+  padding: 12px 14px;
+  outline: none;
+  transition: border-color 150ms ease;
+}
+
+.slip-input::placeholder {
+  color: var(--text-faint);
+}
+
+.slip-input:focus {
+  border-color: var(--brass-dim);
+}
+
+.slip-submit {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  background: var(--brass);
+  color: var(--bg-deep);
+  border: none;
+  border-radius: var(--radius);
+  padding: 0 22px;
+  cursor: pointer;
+  transition: background 150ms ease, transform 150ms ease;
+}
+
+.slip-submit:hover:not(:disabled) {
+  background: #DDB65D;
+}
+
+.slip-submit:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+.slip-submit:disabled {
+  background: var(--brass-dim);
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.slip-submit:focus-visible {
+  outline: 2px solid var(--brass);
+  outline-offset: 2px;
+}
+
+/* ---------------- Scrollbar ---------------- */
+
+.ledger::-webkit-scrollbar { width: 8px; }
+.ledger::-webkit-scrollbar-track { background: transparent; }
+.ledger::-webkit-scrollbar-thumb { background: var(--rule); border-radius: 4px; }
+
+/* ---------------- Responsive ---------------- */
+
+@media (max-width: 560px) {
+  .plate { padding: 24px 16px 18px; }
+  .plate-title { font-size: 24px; }
+  .ledger { padding: 16px 16px 4px; }
+  .slip { padding: 12px 16px 16px; }
+  .entry-user .entry-body { max-width: 100%; }
+}

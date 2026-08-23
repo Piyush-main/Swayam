@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: swayam-handbook-assistant
+    runtime: docker
+    plan: starter          # 512 MB / 0.5 CPU -- minimum viable; see README
+    healthCheckPath: /health
+    envVars:
+      - key: GROQ_API_KEY
+        sync: false         # set manually in the Render dashboard, never in git
+      - key: GROQ_MODEL
+        value: llama-3.1-8b-instant
+      - key: HANDBOOK_PATH
+        value: data/handbook.pdf
+      - key: HANDBOOK_TITLE
+        value: SWAYAM Handbook
+    disk:
+      name: vector-db
+      mountPath: /app/vector_db
+      sizeGB: 1

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>SWAYAM Handbook — Reading Room</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=IBM+Plex+Mono:wght@500;600&family=Source+Sans+3:wght@400;500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+
+<div class="room">
+
+  <header class="plate">
+    <div class="plate-inner">
+      <span class="plate-kicker">Reading Room</span>
+      <h1 class="plate-title">SWAYAM Handbook</h1>
+      <span class="plate-sub" id="handbook-status">Checking index…</span>
+    </div>
+  </header>
+
+  <main class="ledger" id="ledger">
+    <div class="entry entry-system">
+      <div class="entry-body">
+        <p>You're in the SWAYAM Handbook reading room. Ask a question and I'll answer strictly from the handbook, with the exact page cited underneath — no guesswork, no outside knowledge.</p>
+      </div>
+    </div>
+  </main>
+
+  <form class="slip" id="slip-form" autocomplete="off">
+    <input
+      type="text"
+      id="question-input"
+      class="slip-input"
+      placeholder="Ask about eligibility, stipend, deadlines…"
+      maxlength="500"
+      required
+    />
+    <button type="submit" class="slip-submit" id="submit-btn">
+      <span class="slip-submit-label">Ask</span>
+    </button>
+  </form>
+
+</div>
+
+<template id="stamp-template">
+  <button class="stamp" type="button">
+    <span class="stamp-label">p. <span class="stamp-page"></span></span>
+  </button>
+</template>
+
+<script src="/static/app.js"></script>
+</body>
+</html>

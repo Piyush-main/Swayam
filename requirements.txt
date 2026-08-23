@@ -1,0 +1,35 @@
+# CPU-only PyTorch wheels -- much smaller download/install than the default
+# CUDA build, which matters on Render's free/Starter tiers (limited disk +
+# RAM). sentence-transformers pulls in torch as a dependency; this line
+# makes pip resolve the CPU wheel instead.
+--extra-index-url https://download.pytorch.org/whl/cpu
+
+# Web framework
+fastapi==0.139.0
+uvicorn[standard]==0.50.2
+python-multipart==0.0.32
+
+# Settings & validation
+pydantic==2.13.4
+pydantic-settings==2.14.2
+python-dotenv==1.2.2
+
+# Document parsing
+pypdf==6.14.2
+
+# Chunking
+langchain-text-splitters==1.1.2
+
+# Embeddings (local, offline)
+sentence-transformers==5.6.0
+
+# Vector store
+faiss-cpu==1.14.3
+
+# LLM (Groq — hosts Llama models via an OpenAI-compatible API)
+groq==1.1.2
+
+# Testing
+pytest==8.3.3
+httpx==0.28.1
+reportlab==4.2.5
